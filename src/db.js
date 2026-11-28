@@ -217,7 +217,8 @@ const db = {
         res.json = json;
         const fin = () => ctx.client.close();
         if (ctx.abortado) { fin(); return json(cuerpo); }
-        sheets.guardar(apiSheets, ctx).then(() => json(cuerpo), (err) => {
+        // Al guardar, los id provisionales de las filas nuevas se cambian por los definitivos (ver sheets.js)
+        sheets.guardar(apiSheets, ctx).then((mapa) => json(sheets.cambiarIds(cuerpo, mapa)), (err) => {
           console.error(err);
           res.status(500);
           json({ error: 'No se pudieron guardar los cambios en Google Sheets. Inténtalo de nuevo.' });

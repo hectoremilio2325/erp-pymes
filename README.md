@@ -43,6 +43,14 @@ Las contraseñas se guardan siempre con hash scrypt y los tokens de sesión con 
 
 No cambies los nombres de las hojas ni los encabezados de la fila 1. Puedes reordenar columnas o agregar columnas propias; la app solo toca las suyas.
 
+#### Varias personas a la vez
+
+La app está probada con 20 personas guardando al mismo tiempo (pendientes, tareas, horas, eventos, incidencias y cambios de contraseña), sin filas perdidas ni números repetidos:
+
+- **Números (id) sin repetir.** El id de cada fila nueva se aparta al guardar en una hoja oculta llamada **Folios**. No la borres ni la edites: es el registro que evita que dos personas reciban el mismo número. La app la crea sola si no existe.
+- **Borrar no mueve filas.** Cuando se borra algo en la app, su fila queda vacía en la hoja en lugar de eliminarse, para que nadie que esté guardando al mismo tiempo escriba en la fila equivocada. Las filas vacías se ignoran.
+- **Límite de Google.** Con una cuenta de servicio, Google permite 60 lecturas y 60 escrituras por minuto para toda la app. Abrir una pantalla usa 1 lectura; guardar usa 2 lecturas y 1 o 2 escrituras. Si se llega al límite, la app espera y reintenta sola (hasta unos 20 segundos) antes de mostrar "Inténtalo de nuevo". Si el equipo crece, puedes pedir más cuota en Google Cloud (APIs y servicios > Google Sheets API > Cuotas).
+
 ## Cómo usarla en tu computadora
 
 Requisito: [Node.js](https://nodejs.org) 20 o más reciente.
@@ -66,7 +74,7 @@ El repositorio ya trae `vercel.json`: la interfaz se sirve desde `public/` y la 
 npm test
 ```
 
-Prueban el inicio de sesión, el hash de contraseñas, los permisos por rol, la privacidad de tareas e incidencias, el calendario y el panel, con el archivo local y con Google Sheets (contra un servidor falso en memoria).
+Prueban el inicio de sesión, el hash de contraseñas, los permisos por rol, la privacidad de tareas e incidencias, el calendario y el panel, con el archivo local y con Google Sheets (contra un servidor falso en memoria). Una prueba simula a 20 personas guardando al mismo tiempo, con demoras de red y el límite de llamadas de Google.
 
 ## Estructura
 

@@ -125,7 +125,8 @@ function deCelda(col, v) {
   }
   if (COLUMNAS_OPCION.has(col) && typeof v === 'string') {
     const t = sinAcentos(v.trim().toLowerCase()).replace(/\s+/g, '_');
-    if (col === 'rol') return t.startsWith('admin') || t === 'jefe' ? 'admin' : 'empleado';
+    // Solo estas palabras dan permisos de administrador; "Administrativo", "Administración", etc. son colaboradores
+    if (col === 'rol') return ['admin', 'administrador', 'administradora', 'jefe', 'jefa'].includes(t) ? 'admin' : 'empleado';
     return t;
   }
   // Horas escritas a mano con coma decimal: "1,5"

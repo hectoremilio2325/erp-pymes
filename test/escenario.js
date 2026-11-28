@@ -149,6 +149,10 @@ async function escenario(base, hashDe) {
   assert.equal(repAna.resumen[0].nombre, 'Ana', 'un empleado solo obtiene su propio reporte');
   assert.equal(repAna.totales.completadas, 1); assert.equal(repAna.totales.a_tiempo, 0);
   assert.equal(repAna.totales.horas, 1.3); assert.equal(repAna.resumen[0].vacaciones, 4);
+  const repAnaSola = (await ana('GET', `/api/reportes?${rango}`)).data;
+  assert.equal(repAnaSola.alcance, 'individual');
+  assert.deepEqual(repAnaSola.resumen.map((p) => p.nombre), ['Ana'], 'un empleado no ve el resumen de los demás');
+  assert.ok(repAnaSola.completadas.every((x) => x.nombre === 'Ana') && repAnaSola.horas.every((x) => x.nombre === 'Ana'));
   const repGen = (await admin('GET', `/api/reportes?${rango}`)).data;
   assert.equal(repGen.alcance, 'general'); assert.equal(repGen.resumen.length, 3);
   assert.equal(repGen.totales.completadas, 1, 'una tarea compartida cuenta una vez');

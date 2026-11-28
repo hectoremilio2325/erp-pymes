@@ -491,7 +491,7 @@ async function vistaReportes(v) {
         <div class="cifra"><div class="valor">${t.dias_incidencia}</div><div class="etiqueta">Días de incidencias aprobadas</div></div>
         <div class="cifra"><div class="valor">${t.retardos}</div><div class="etiqueta">Retardos</div></div>
       </div>
-      ${individual ? '' : `<div class="tarjeta tabla-scroll"><h2>Resumen por colaborador</h2>
+      ${individual || !esAdmin() ? '' : `<div class="tarjeta tabla-scroll"><h2>Resumen por colaborador</h2>
         ${tabla(['Colaborador', 'Completadas', 'A tiempo', 'Abiertas', 'Vencidas', 'Horas', 'Home Office', 'Permisos', 'Ausencias', 'Vacaciones', 'Retardos'],
     r.resumen.map((p) => [esc(p.nombre), p.completadas, pct(p.cumplimiento), p.abiertas, p.vencidas ? `<span class="vencida">${p.vencidas}</span>` : 0, fmtHoras(p.horas), p.home_office, p.permisos, p.ausencias, p.vacaciones, p.retardos]),
     'No hay colaboradores activos.')}</div>`}

@@ -73,6 +73,15 @@ test('modo Google Sheets: flujo completo y datos en cada hoja', async () => {
     await memo('POST', '/api/login', { username: 'memo', password: 'memo' });
     assert.equal((await memo('POST', '/api/me/password', { nueva: 'MemoClave1' })).status, 200);
     assert.equal((await memo('GET', '/api/users')).data.find((u) => u.username === 'memo').rol, 'admin');
+    // "Administrativo" es un puesto, no el rol de administrador: solo obtiene su propio reporte
+    falsa.hojas.Usuarios.push([62, 'rita', 'rita', 'Rita', 'Administrativo', '', '', '', '', '', '', 'si']);
+    const rita = cliente(base);
+    await rita('POST', '/api/login', { username: 'rita', password: 'rita' });
+    assert.equal((await rita('POST', '/api/me/password', { nueva: 'RitaClave1' })).status, 200);
+    assert.equal((await rita('GET', '/api/users')).status, 403);
+    const repRita = (await rita('GET', '/api/reportes')).data;
+    assert.equal(repRita.alcance, 'individual');
+    assert.deepEqual(repRita.resumen.map((p) => p.nombre), ['Rita'], 'el resumen por colaborador no muestra a otros');
     falsa.hojas.Usuarios.push([61, 'inactivo1', 'inactivo1', 'Ina', '', '', '', '', '', '', '', 'no']);
     assert.equal((await cliente(base)('POST', '/api/login', { username: 'inactivo1', password: 'inactivo1' })).status, 403);
 
